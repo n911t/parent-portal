@@ -1,4 +1,4 @@
-const CACHE_NAME = 'school-parent-portal-v2';
+const CACHE_NAME = 'school-parent-portal-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
