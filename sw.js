@@ -1,9 +1,9 @@
-const CACHE_NAME = 'school-parent-portal-v3';
+const CACHE_NAME = 'school-parent-portal-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'])).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./icon-192.png', './icon-512.png'])).catch(() => {})
   );
 });
 
@@ -21,7 +21,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so GitHub Pages updates appear immediately while preserving offline shell
+  // Never cache manifest so iOS/Android always receive updated app name & icon
+  if (url.pathname.endsWith('.webmanifest')) return;
+
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -31,6 +33,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(req))
   );
 });
