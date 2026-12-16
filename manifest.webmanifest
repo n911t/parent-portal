@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "بوابة متابعة ولي الأمر",
   "short_name": "ولي الأمر",
-  "description": "متابعة درجات وغيابات وإشعارات أوراق الامتحانات للطالب بأمان وخصوصية",
+  "description": "متابعة الجدول اليومي والدرجات والغيابات والامتحانات وإشعارات أوراق الطلبة",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,12 +14,20 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
