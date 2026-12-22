@@ -18,10 +18,23 @@
     <meta name="theme-color" content="#3730a3" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="manifest" href="manifest.webmanifest?v=4" />
+    <link rel="manifest" href="manifest.webmanifest?v=5" />
     <title>بوابة الطالب</title>
-    <script type="module" crossorigin src="./index-B1OBnvpc.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-Bw9-nwjN.css">
+    <script>
+      window.__deferredPwaInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__deferredPwaInstallPrompt = e;
+        window.dispatchEvent(new CustomEvent('pwa-install-prompt-ready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__deferredPwaInstallPrompt = null;
+        window.__pwaAppInstalled = true;
+        window.dispatchEvent(new CustomEvent('pwa-app-installed'));
+      });
+    </script>
+    <script type="module" crossorigin src="./index-Da4-dzLO.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-Cld0JMuc.css">
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
     <div id="root"></div>
