@@ -1,0 +1,28 @@
+name: Supabase Keep-Alive (Prevent 7-Day Auto-Pause)
+
+on:
+  schedule:
+    # Runs at 06:00 UTC every 3 days so the database never reaches the 7-day inactivity pause threshold
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Parent Portal RPC (Read-only, zero-secret)
+        run: |
+          response=$(curl -sS -w "\n%{http_code}" -X POST \
+            "https://ptxqsauaburzrwtrbuxo.supabase.co/rest/v1/rpc/get_parent_portal_bundle" \
+            -H "apikey: sb_publishable_CfHWgmi3QOFuf4--tjsJaw_1fkQRyH4" \
+            -H "Authorization: Bearer sb_publishable_CfHWgmi3QOFuf4--tjsJaw_1fkQRyH4" \
+            -H "Content-Type: application/json" \
+            -d '{"p_hash":"__keepalive_ping__"}')
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+          echo "HTTP Status: $http_code"
+          echo "Body: $body"
+          if [ "$http_code" != "200" ]; then
+            echo "Supabase keep-alive ping failed with HTTP $http_code"
+            exit 1
+          fi
